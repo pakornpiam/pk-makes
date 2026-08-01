@@ -1,0 +1,156 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Account — PK Makes</title>
+<meta name="description" content="Sign in to your PK Makes account to manage your membership." />
+<meta name="robots" content="noindex" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="style.css" />
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">PK</span>
+      <span class="brand-name">Makes</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="index.html#tools" data-i18n="nav.tools">Tools</a>
+      <a href="index.html#tutorials" data-i18n="nav.tutorials">Tutorials</a>
+      <a href="index.html#shop" data-i18n="nav.shop">Shop</a>
+      <a href="account.html" data-i18n="nav.account">Account</a>
+      <a class="btn btn-donate" href="https://buy.stripe.com/4gMaEZds0g8t9ek8fy5ZC00" data-link="stripe-donate" data-i18n="nav.donate" target="_blank" rel="noopener">
+        ☕ Donate
+      </a>
+    </nav>
+
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-set-lang="th">ไทย</button>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================ ACCOUNT ============================ -->
+<section class="section account-section">
+  <div class="wrap account-wrap">
+    <div id="accountMessage" class="account-message" hidden></div>
+
+    <!-- LOADING -->
+    <div class="account-card" id="viewLoading">
+      <p class="account-muted" data-i18n="account.loading">Loading…</p>
+    </div>
+
+    <!-- SIGN IN -->
+    <div class="account-card" id="viewLogin" hidden>
+      <h1 data-i18n="account.signInHeading">Sign in</h1>
+      <p class="account-muted" data-i18n="account.signInSub">Access your PK Makes membership.</p>
+      <form id="loginForm" novalidate>
+        <label for="loginEmail" data-i18n="account.email">Email</label>
+        <input type="email" id="loginEmail" name="email" autocomplete="email" required />
+
+        <label for="loginPassword" data-i18n="account.password">Password</label>
+        <input type="password" id="loginPassword" name="password" autocomplete="current-password" required />
+
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="account.signIn">Sign in</button>
+      </form>
+      <div class="account-links">
+        <button type="button" class="link-btn" data-show="viewForgot" data-i18n="account.forgot">Forgot password?</button>
+        <button type="button" class="link-btn" data-show="viewSignup" data-i18n="account.needAccount">Create an account</button>
+      </div>
+    </div>
+
+    <!-- SIGN UP -->
+    <div class="account-card" id="viewSignup" hidden>
+      <h1 data-i18n="account.signUpHeading">Create an account</h1>
+      <p class="account-muted" data-i18n="account.signUpSub">Free to join. Upgrade any time.</p>
+      <form id="signupForm" novalidate>
+        <label for="signupEmail" data-i18n="account.email">Email</label>
+        <input type="email" id="signupEmail" name="email" autocomplete="email" required />
+
+        <label for="signupPassword" data-i18n="account.password">Password</label>
+        <input type="password" id="signupPassword" name="password" autocomplete="new-password" required />
+        <p class="account-hint" data-i18n="account.passwordHint">At least 10 characters.</p>
+
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="account.createAccount">Create account</button>
+      </form>
+      <div class="account-links">
+        <button type="button" class="link-btn" data-show="viewLogin" data-i18n="account.haveAccount">Already have an account?</button>
+      </div>
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+    <div class="account-card" id="viewForgot" hidden>
+      <h1 data-i18n="account.forgotHeading">Reset your password</h1>
+      <p class="account-muted" data-i18n="account.forgotSub">We'll email you a reset link.</p>
+      <form id="forgotForm" novalidate>
+        <label for="forgotEmail" data-i18n="account.email">Email</label>
+        <input type="email" id="forgotEmail" name="email" autocomplete="email" required />
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="account.sendResetLink">Send reset link</button>
+      </form>
+      <div class="account-links">
+        <button type="button" class="link-btn" data-show="viewLogin" data-i18n="account.backToSignIn">Back to sign in</button>
+      </div>
+    </div>
+
+    <!-- SET NEW PASSWORD -->
+    <div class="account-card" id="viewReset" hidden>
+      <h1 data-i18n="account.newPasswordHeading">Choose a new password</h1>
+      <form id="resetForm" novalidate>
+        <label for="resetPassword" data-i18n="account.newPassword">New password</label>
+        <input type="password" id="resetPassword" name="password" autocomplete="new-password" required />
+        <p class="account-hint" data-i18n="account.passwordHint">At least 10 characters.</p>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="account.savePassword">Save password</button>
+      </form>
+    </div>
+
+    <!-- SIGNED IN -->
+    <div class="account-card" id="viewAccount" hidden>
+      <h1 data-i18n="account.heading">Your account</h1>
+      <p class="account-email" id="accountEmail"></p>
+
+      <div class="membership-status" id="membershipStatus">
+        <span class="badge" id="membershipBadge"></span>
+        <p class="account-muted" id="membershipDetail"></p>
+      </div>
+
+      <div id="upgradeBlock">
+        <h2 class="account-subheading" data-i18n="account.upgradeHeading">Unlock every tool</h2>
+        <p class="account-muted" data-i18n="account.upgradeSub">
+          Membership unlocks the advanced options in every PK Makes tool.
+        </p>
+        <div class="plan-grid">
+          <button type="button" class="plan-card" data-plan="subscription">
+            <span class="plan-name" data-i18n="account.planSubscription">Monthly</span>
+            <span class="plan-desc" data-i18n="account.planSubscriptionDesc">Billed every month. Cancel any time.</span>
+          </button>
+          <button type="button" class="plan-card" data-plan="lifetime">
+            <span class="plan-name" data-i18n="account.planLifetime">Lifetime</span>
+            <span class="plan-desc" data-i18n="account.planLifetimeDesc">Pay once. Yours forever.</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-ghost btn-block" id="logoutButton" data-i18n="account.signOut">Sign out</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="wrap footer-bottom">
+    <p>© <span id="year"></span> PK Makes · pkroaming.com</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script src="account.js"></script>

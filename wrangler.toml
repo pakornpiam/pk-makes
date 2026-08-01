@@ -1,0 +1,12 @@
+name = "pk-makes"
+compatibility_date = "2026-07-24"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pk-makes-accounts"
+database_id = "fd6285e7-c6ee-4f3a-b806-079a0ddac69b"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "b2b1100829a949ea852f82d17718475c"
