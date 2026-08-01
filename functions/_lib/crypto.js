@@ -1,4 +1,7 @@
-const PBKDF2_ITERATIONS = 210000;
+// Capped by the Workers per-request CPU budget, not by what's ideal — OWASP
+// would prefer far more. The iteration count is stored alongside each hash,
+// so this can be raised later without invalidating existing passwords.
+const PBKDF2_ITERATIONS = 100000;
 const SALT_BYTES = 16;
 const KEY_BITS = 256;
 

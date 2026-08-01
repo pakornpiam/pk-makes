@@ -5,7 +5,7 @@ import { createSession } from "../_lib/session.js";
 // Any invalid-credential path must cost roughly the same as a real check,
 // otherwise response time leaks whether an account exists.
 const DUMMY_HASH =
-  "pbkdf2$210000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  "pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
 
 export async function onRequestPost({ request, env }) {
   const body = await readJson(request);
