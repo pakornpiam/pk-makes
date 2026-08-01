@@ -29,6 +29,30 @@ deployed as-is). **Pushing to `master` on GitHub auto-deploys** — do not use
 deploys. Live at `pkmakes.pkroaming.com` (custom domain, CNAME to
 `pk-makes.pages.dev`).
 
+## Membership accounts (currently DISABLED)
+
+There's a full account system in the repo — `account.html` / `account.js`
+plus Cloudflare Pages Functions under `functions/` (email+password auth with
+verification and reset via Resend, sessions in KV, users/membership in D1,
+Stripe checkout for a $3/mo subscription and a $29 lifetime purchase). It is
+deployed and working but **switched off**: `functions/_middleware.js` returns
+404 for `/account.html` and `/api/*` unless `ACCOUNTS_ENABLED=1` is set on
+the Pages project, and the header nav has no Account link.
+
+To re-enable: `npx wrangler pages secret put ACCOUNTS_ENABLED --project-name=pk-makes`
+(value `1`), then restore the `<a href="account.html" data-i18n="nav.account">`
+link in the header nav of `index.html`.
+
+Session cookies are scoped to `.pkroaming.com` so the separate tool apps
+(`pvcfitting`, `chalakstudio`, `box-generator` — all in their own repos) can
+eventually read them via `GET /api/me`, which reports `member: true/false`.
+Nothing gates the tools on membership yet; that was to be a later phase.
+
+Local development needs `npx wrangler pages dev .` rather than a plain static
+server, since the account pages depend on the Functions, D1 and KV bindings.
+Secrets come from `.dev.vars` (gitignored); set `DEV_LOG_EMAILS=1` there to
+print verification links to the console instead of sending real email.
+
 ## Git Rules (Important — Follow every time)
 
 - Do not work directly on the `master` branch; always create a new branch.
