@@ -705,6 +705,12 @@ a {
   color: var(--muted-2);
   font-size: 0.86rem;
 }
+.footer-bottom a {
+  transition: color 0.18s;
+}
+.footer-bottom a:hover {
+  color: var(--accent-2);
+}
 
 /* ============================ RESPONSIVE ============================ */
 @media (max-width: 760px) {
