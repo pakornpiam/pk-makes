@@ -370,6 +370,9 @@ a {
 .thumb-tray {
   background: linear-gradient(140deg, #1d2a45, #11192e);
 }
+.thumb-lantern {
+  background: linear-gradient(140deg, #2a2c48, #151832);
+}
 .tool-body {
   display: flex;
   flex-direction: column;
